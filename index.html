@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZRA PAYE Calculator</title>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div >
+            
+            <div class="nav">
+                <span>HOME</span> <span>REGISTRATION</span> <span>BUSINESS</span>
+                <span>PUBLICATIONS</span> <span>STATISTICS</span> <span>TAX PORTAL</span>
+                <span>TAX TOOLS</span> <span>SMART INVOICE</span> <span>TAXPAYER RELATIONS</span>
+            </div>
+            <hr>
+            <div class="calculator">
+                <!-- Header -->
+                <div class="header">
+                    <h2>PAYE Calculator</h2>
+                </div>
+
+                <!-- ========== INPUT SECTION ========== -->
+                <div class="input_group">
+                    <label><strong>Basic Pay (ZMW)</strong></label>
+                    <input type="number" id="basicPay" value="0" step="100" class="test_input">
+                </div>
+                <div class="input_group">
+                    <label><strong>Allowances (ZMW)</strong></label>
+                    <input type="number" id="allowances" value="0" step="100" class="test_input">
+                </div>
+
+                <!-- Gross / Taxable Pay display (calculated) -->
+                <div class="computed_group">
+                    <span><strong>Gross Pay</strong></span>
+                    <span id="grossPayDisplay" class="salary">K 0.00</span>
+                </div>
+
+                <!-- Statutory Contributions (automatically computed) -->
+                <div class="input_group">
+                    <label><strong>NAPSA (5% of Gross)</strong></label>
+                    <span id="napsaDisplay">K 0.00</span>
+                </div>
+                <div class="input_group">
+                    <label><strong>NHI (1% of Gross)</strong></label>
+                    <span id="nhiDisplay">K 0.00</span>
+                </div>
+                <div class="computed_group totals">
+                    <span><strong>Total Contributions</strong></span>
+                    <span id="totalContributions">K 0.00</span>
+                </div>
+                <hr>
+
+                <!-- ========== TAX TABLE ========== -->
+                <table class="table1" id="taxTable">
+                    <thead>
+                        <tr>
+                            <th>Tax Bands</th>
+                            <th>Chargeable Income (ZMW)</th>
+                            <th>Tax Rate</th>
+                            <th>Tax Due (ZMW)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>First K5,100.00 @</td>
+                            <td id="band1Income">0.00</td>
+                            <td>0%</td>
+                            <td id="band1Tax">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Next K5,100.01 - K7,100.00</td>
+                            <td id="band2Income">0.00</td>
+                            <td>20%</td>
+                            <td id="band2Tax">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>Next K7,100.01 - K9,200.00</td>
+                            <td id="band3Income">0.00</td>
+                            <td>30%</td>
+                            <td id="band3Tax">0.00</td>
+                        </tr>
+                        <tr>
+                            <td>K9,200.01 and Above</td>
+                            <td id="band4Income">0.00</td>
+                            <td>37%</td>
+                            <td id="band4Tax">0.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- ========== RESULTS SUMMARY ========== -->
+                <div class="computed_group totals">
+                    <span><strong>Total Tax Deductions (PAYE)</strong></span>
+                    <span id="totalPAYE">K 0.00</span>
+                </div>
+                <div class="computed_group totals">
+                    <span><strong>Total Deductions (Contributions + PAYE)</strong></span>
+                    <span id="totalDeductions">K 0.00</span>
+                </div>
+                <div class="computed_group salary">
+                    <span><strong>Net Salary</strong></span>
+                    <span id="netSalary">K 0.00</span>
+                </div>
+
+                <!-- Button to calculate -->
+                <div class="btn-primary">
+                    <button id="calculateBtn" class="clear_button">CALCULATE PAYE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
